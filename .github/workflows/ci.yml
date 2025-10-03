@@ -1,0 +1,25 @@
+name: XR Pipeline CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v4
+
+    - name: Correr testes QA
+      run: ./run-tests.sh
+
+    - name: Compilar projeto XR
+      run: ./build.sh
+
+    - name: Guardar build (artifact)
+      uses: actions/upload-artifact@v4
+      with:
+        name: XR-Build
+        path: build/
